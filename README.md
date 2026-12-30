@@ -26,6 +26,12 @@ Toàn bộ hoa, giá, ảnh và thông tin shop nằm trong thư mục `data/`. 
 - Đặt web sau Nginx hoặc Caddy có HTTPS, và cho proxy gửi `X-Forwarded-Proto` cùng `X-Forwarded-For`. Cho phép tải lên ít nhất 10 MB.
 - Đặt `DATA_DIR` nếu muốn lưu dữ liệu ở thư mục khác.
 
+## Bản xem thử trên Vercel
+
+Import repo này vào Vercel, không cần đặt biến môi trường. Web tự nạp hoa mẫu, tắt trang quản trị và chặn công cụ tìm kiếm. Bản này không lưu được dữ liệu, chỉ để xem giao diện.
+
+Thử trên máy: `DEMO_MODE=1 npm run build && npm start`. Sau đó chạy lại `npm run build` để về bản thường.
+
 ## Kiểm tra
 
 `npm test`, `npm run typecheck`, `npm run build`

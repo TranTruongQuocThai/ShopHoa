@@ -10,6 +10,7 @@ import { finalPrice, searchProducts } from "@/lib/catalog";
 import { getProductBySlug, getSettings, listProducts } from "@/lib/db";
 import { formatVnd, lines, telUrl, zaloUrl } from "@/lib/text";
 import { OCCASIONS, type Product } from "@/lib/types";
+import { siteUrl } from "@/lib/env";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +32,7 @@ export default async function Page({ params }: Props) {
   const p = getProductBySlug((await params).slug);
   if (!p) notFound();
   const s = getSettings();
-  const site = process.env.SITE_URL || "http://localhost:3000";
+  const site = siteUrl();
   const similar = searchProducts(listProducts(), { category: p.categorySlug }).items.filter((x) => x.id !== p.id).slice(0, 4);
   const occasions = OCCASIONS.filter((o) => p.occasions.includes(o.slug));
   const details = [

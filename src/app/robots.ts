@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { isDemo, siteUrl } from "@/lib/env";
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }, sitemap: `${process.env.SITE_URL || "http://localhost:3000"}/sitemap.xml` };
+  if (isDemo()) return { rules: { userAgent: "*", disallow: "/" } };
+  return { rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }, sitemap: `${siteUrl()}/sitemap.xml` };
 }

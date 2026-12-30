@@ -2,6 +2,8 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import type { Category, Product, Settings } from "./types.ts";
+import { isDemo } from "./env.ts";
+import { loadSamples } from "./samples.ts";
 import { slugify } from "./text.ts";
 
 export const dataDir = () => process.env.DATA_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), "data");
@@ -37,9 +39,12 @@ const holder = globalThis as unknown as { __hoaDb?: DatabaseSync };
 
 export function db(): DatabaseSync {
   if (holder.__hoaDb) return holder.__hoaDb;
-  const dir = dataDir();
-  mkdirSync(path.join(dir, "uploads"), { recursive: true });
-  const d = new DatabaseSync(path.join(dir, "shop.db"));
+  let file = ":memory:";
+  if (!isDemo()) {
+    mkdirSync(path.join(dataDir(), "uploads"), { recursive: true });
+    file = path.join(dataDir(), "shop.db");
+  }
+  const d = new DatabaseSync(file);
   d.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
@@ -58,7 +63,9 @@ export function db(): DatabaseSync {
     );
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   `);
-  return (holder.__hoaDb = d);
+  holder.__hoaDb = d;
+  if (isDemo()) loadSamples();
+  return d;
 }
 
 export function closeDb() {

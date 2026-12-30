@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { logoSrc } from "@/components/Shell";
 import { adminConfigured, isAdmin } from "@/lib/auth";
+import { isDemo } from "@/lib/env";
 import { getSettings } from "@/lib/db";
 import { loginAction } from "../actions";
 
@@ -18,7 +19,7 @@ export default async function Page() {
           <ActionForm action={loginAction} submit="Đăng nhập" submitClass="btn-main w-full" className="space-y-4">
             <label className="block"><span className="label">Mật khẩu</span><input name="password" type="password" autoComplete="current-password" required autoFocus className="field" /></label>
           </ActionForm>
-        ) : <p>Chưa đặt mật khẩu. Chạy lệnh <code>npm run set-password</code> trong thư mục web rồi khởi động lại.</p>}
+        ) : isDemo() ? <p>Đây là bản xem thử nên trang quản trị đang tắt.</p> : <p>Chưa đặt mật khẩu. Chạy lệnh <code>npm run set-password</code> trong thư mục web rồi khởi động lại.</p>}
         <p className="mt-5 text-center"><a href="/" className="text-leaf-700 underline">Về trang web</a></p>
       </div>
     </main>

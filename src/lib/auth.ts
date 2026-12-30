@@ -1,5 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { isDemo } from "./env.ts";
 import { AttemptLimiter, SESSION_HOURS, createToken, verifyPassword, verifyToken } from "./session.ts";
 
 const COOKIE = "hoa_admin";
@@ -11,7 +12,7 @@ const total = (holder.__total ??= new AttemptLimiter(100, WINDOW));
 /** Khóa ký gồm cả mật khẩu đã băm: đổi mật khẩu là mọi phiên cũ hết hiệu lực. */
 function signingKey(): string | null {
   const { SESSION_SECRET: secret, ADMIN_PASSWORD_HASH: hash } = process.env;
-  return secret && secret.length >= 32 && hash ? `${secret}|${hash}` : null;
+  return !isDemo() && secret && secret.length >= 32 && hash ? `${secret}|${hash}` : null;
 }
 
 export const adminConfigured = () => signingKey() !== null;
