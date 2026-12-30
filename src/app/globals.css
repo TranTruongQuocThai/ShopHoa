@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-vn), system-ui, sans-serif;
+  --color-paper: #fdfdfb;
+  --color-ink: #22301a;
+  --color-muted: #5b6a50;
+  --color-line: #dde5d2;
+  --color-leaf-50: #f3f7ea;
+  --color-leaf-100: #e5eed3;
+  --color-leaf-300: #bdd18a;
+  --color-leaf-600: #4d7433;
+  --color-leaf-700: #3c5f28;
+  --color-leaf-900: #24401a;
+  --color-rose: #c02860;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; @apply font-bold tracking-tight; }
+  button, summary, select, label { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-leaf-600); outline-offset: 2px; }
+  summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .btn, .btn-main, .btn-line, .btn-danger { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-center font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-main { @apply bg-leaf-700 text-white hover:bg-leaf-900; }
+  .btn-line { @apply border border-leaf-700 bg-white text-leaf-700 hover:bg-leaf-50; }
+  .btn-danger { @apply border border-rose bg-white text-rose hover:bg-rose hover:text-white; }
+  .field { @apply block min-h-11 w-full rounded-lg border border-[#8b997e] bg-white px-3 py-2 text-base text-ink; }
+  .field[aria-invalid="true"] { @apply border-rose; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .hint { @apply mt-1 text-sm text-muted; }
+  .err { @apply mt-1 text-sm font-medium text-rose; }
+  .chip { @apply inline-flex min-h-10 items-center rounded-lg px-3 py-1.5 text-sm hover:bg-leaf-100; }
+  .chip[aria-current="true"] { @apply bg-leaf-700 font-semibold text-white; }
+  .switch { @apply relative mt-0.5 h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-[#8b997e] transition-colors; }
+  .switch::after { content: ""; @apply absolute left-1 top-1 size-5 rounded-full bg-white transition-transform; }
+  .switch:checked, .switch[aria-checked="true"] { @apply bg-leaf-600; }
+  .switch:checked::after, .switch[aria-checked="true"]::after { @apply translate-x-5; }
+}
